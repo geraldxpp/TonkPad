@@ -43,7 +43,7 @@ test("every Tab stop shows the focus ring, and the key controls are all reachabl
     "a:Launch a token",
     "button:View all",
     "button:Previous",
-    "a:Ghosty, market cap $58.2K, +412.6% in 24h",
+    "div:In the spotlight",
     "button:Trending",
     "button:24h",
     "Moonshot304",

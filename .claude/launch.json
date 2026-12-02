@@ -8,6 +8,12 @@
       "port": 3000
     },
     {
+      "name": "web-demo",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["WORKER_URL=", "NEXT_PUBLIC_WALLET_STUB=1", "npm", "--prefix", "web", "run", "dev", "--", "-p", "3002"],
+      "port": 3002
+    },
+    {
       "name": "design-reference",
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "4173", "--bind", "127.0.0.1", "--directory", "design-reference"],

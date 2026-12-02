@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { openExplore, pauseCarousel } from "./helpers";
+import { openExplore } from "./helpers";
 
 interface AnimationInfo {
   name: string;
@@ -83,16 +83,6 @@ test.describe("with motion", () => {
     await expect.poll(state).toBe("paused");
   });
 
-  test("token cards lift 4 px with a cyan ring on hover", async ({ page }) => {
-    const card = page.getByRole("link", { name: /^Ghosty, market cap/ });
-    await pauseCarousel(page);
-    await card.hover();
-    await page.waitForTimeout(300);
-    const style = await card.evaluate((el) => ({ transform: getComputedStyle(el).transform, shadow: getComputedStyle(el).boxShadow }));
-    expect(style.transform).toBe("matrix(1, 0, 0, 1, 0, -4)");
-    expect(style.shadow).toContain("rgba(0, 215, 232, 0.5) 0px 0px 0px 1px");
-  });
-
   test("table rows turn the raised colour on hover", async ({ page }) => {
     const row = page.getByRole("table", { name: "Tokens" }).getByRole("row").nth(1);
     await row.hover();
@@ -111,11 +101,5 @@ test.describe("with reduced motion", () => {
     await page.getByTestId("radar-toggle").click();
     const sweep = await page.getByTestId("radar-sweep").evaluate((el) => getComputedStyle(el).transform);
     expect(sweep).toBe("none"); // the wedge sits still at its start angle
-  });
-
-  test("cards no longer animate on hover", async ({ page }) => {
-    await openExplore(page);
-    const card = page.getByRole("link", { name: /^Ghosty, market cap/ });
-    expect(await card.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe("0s");
   });
 });

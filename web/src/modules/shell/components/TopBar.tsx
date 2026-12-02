@@ -79,7 +79,7 @@ export async function TopBar({ data }: TopBarProps) {
       {testnet ? null : (
         <div className="border-b border-line bg-bg-deep/45">
           <div className="mx-auto flex w-full max-w-[1600px] items-center px-2 md:px-7">
-            <TickerTape items={data.tape} label={t.header.ticker} />
+            <TickerTape label={t.header.ticker} offline={t.header.tickerOff} />
           </div>
         </div>
       )}

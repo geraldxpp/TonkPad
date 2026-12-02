@@ -139,10 +139,10 @@ test.describe("under 768 px (phone layout)", () => {
     expect(coin!.width).toBeGreaterThan(340);
   });
 
-  test("Heating up is one swipeable row of cards", async ({ page }) => {
+  test("In the spotlight is one swipeable row of empty cards", async ({ page }) => {
     await openExplore(page);
     const row = page.getByTestId("heating-cards");
-    const cards = row.getByRole("link", { name: /market cap/ });
+    const cards = row.getByTestId("empty-card");
     const boxes = await Promise.all([0, 1, 2].map((i) => cards.nth(i).boundingBox()));
     expect(boxes[0]!.y).toBe(boxes[1]!.y);
     expect(boxes[1]!.y).toBe(boxes[2]!.y);

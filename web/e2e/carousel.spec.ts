@@ -4,7 +4,7 @@ import { openExplore } from "./helpers";
 const row = (page: Page) => page.getByTestId("heating-cards");
 const scrollLeft = (page: Page) => row(page).evaluate((el) => el.scrollLeft);
 
-test.describe("Heating up carousel", () => {
+test.describe("In the spotlight, cut off from token data", () => {
   test.beforeEach(async ({ page }) => {
     await openExplore(page);
     await row(page).scrollIntoViewIfNeeded();
@@ -26,8 +26,8 @@ test.describe("Heating up carousel", () => {
     await expect.poll(() => scrollLeft(page), { timeout: 3000 }).toBeGreaterThan(held + 10);
   });
 
-  test("pauses while a card has keyboard focus", async ({ page }) => {
-    await page.getByRole("link", { name: /^Sol Cat, market cap/ }).focus();
+  test("pauses while it has keyboard focus", async ({ page }) => {
+    await row(page).focus();
     await page.waitForTimeout(150);
     const held = await scrollLeft(page);
     await page.waitForTimeout(700);
@@ -61,13 +61,17 @@ test.describe("Heating up carousel", () => {
     await expect.poll(() => scrollLeft(page), { timeout: 3000 }).toBeLessThan(loop / 2);
   });
 
-  test("only the first copy is exposed to assistive tech and the Tab key", async ({ page }) => {
-    await expect(row(page).getByRole("link", { name: /market cap/ })).toHaveCount(5);
+  test("shows no token: empty cards that say the data is offline, one focusable row, and only the first copy exposed", async ({ page }) => {
+    await expect(page.getByRole("marquee", { name: "In the spotlight" })).toHaveAttribute("tabindex", "0");
+    await expect(row(page).getByRole("link")).toHaveCount(0);
+    await expect(row(page).getByTestId("empty-card")).toHaveCount(18);
+    await expect(row(page).getByTestId("empty-card").first()).toContainText("Token data offline");
+    await expect(row(page).locator("img")).toHaveCount(0);
     await expect(row(page).locator("[inert]")).toHaveCount(2);
   });
 });
 
-test.describe("Heating up carousel with reduced motion", () => {
+test.describe("In the spotlight with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
   test("stays still and shows each card once", async ({ page }) => {
@@ -75,6 +79,6 @@ test.describe("Heating up carousel with reduced motion", () => {
     const start = await scrollLeft(page);
     await page.waitForTimeout(800);
     expect(await scrollLeft(page)).toBe(start);
-    await expect(row(page).locator("a:visible")).toHaveCount(5);
+    await expect(row(page).locator('[data-testid="empty-card"]:visible')).toHaveCount(6);
   });
 });

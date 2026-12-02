@@ -2,33 +2,30 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef } from "react";
+import { fmt } from "@/shared/i18n/config";
 import { useI18n } from "@/shared/i18n/I18nProvider";
 import { cn } from "@/shared/lib/cn";
 import { IconButton } from "@/shared/ui/IconButton";
-import type { ExploreData } from "../data/get-explore-data";
 import { useAutoScroll } from "../hooks/useAutoScroll";
-import { TokenCard } from "./TokenCard";
-
-interface HeatingUpProps {
-  cards: ExploreData["heating"];
-}
+import { EmptySpotlightCard } from "./EmptySpotlightCard";
 
 /** Enough copies that the row stays full on ultrawide screens while it loops. */
 const COPIES = 3;
+/** Empty cards in each copy: one more than the worker's full set, so a copy is always wider than the screen. */
+const SLOTS = 6;
 
 /**
- * The full set the worker sends. Fewer cards (a quiet spell, or just after
- * the worker starts) would only loop into duplicates side by side, so they
- * sit still in a single row instead.
+ * In the spotlight, cut off from token data (the owner's call, 2 Dec 2026): the row still glides on its own and
+ * loops, but every card is empty and says its token data is offline, so the gap is plain. The row is a focusable
+ * marquee: hover, keyboard focus, touch and the wheel pause it, and Previous and Next step one card. To show tokens
+ * again, render TokenCard here from the Explore data's `heating`, which the page still loads.
  */
-const LOOP_MIN_CARDS = 5;
-
-export function HeatingUp({ cards }: HeatingUpProps) {
+export function HeatingUp() {
   const { t } = useI18n();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const loops = cards.length >= LOOP_MIN_CARDS;
-  const { step } = useAutoScroll(scrollerRef, trackRef, loops);
+  const { step } = useAutoScroll(scrollerRef, trackRef);
+  const curve = fmt(t.heating.curve, { pct: "—" });
 
   return (
     <section aria-labelledby="hot-title" className="flex flex-col gap-4">
@@ -56,19 +53,29 @@ export function HeatingUp({ cards }: HeatingUpProps) {
       </div>
       <div
         ref={scrollerRef}
+        role="marquee"
+        aria-label={t.heating.title}
+        tabIndex={0}
         data-testid="heating-cards"
-        className="-mx-1 -my-2 overflow-x-auto px-1 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-1 -my-2 overflow-x-auto rounded-xl px-1 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <div ref={trackRef} className="flex w-max gap-4 max-md:gap-3">
-          {Array.from({ length: loops ? COPIES : 1 }, (_, copy) => (
+          {Array.from({ length: COPIES }, (_, copy) => (
             <div
               key={copy}
               className={cn("flex gap-4 max-md:gap-3", copy > 0 && "motion-reduce:hidden")}
               aria-hidden={copy > 0 || undefined}
               inert={copy > 0}
             >
-              {cards.map(({ token }, index) => (
-                <TokenCard key={token.address} token={token} rank={index + 1} />
+              {Array.from({ length: SLOTS }, (_, slot) => (
+                <EmptySpotlightCard
+                  key={slot}
+                  rank={slot + 1}
+                  offline={t.heating.offline}
+                  marketCap={t.table.marketCap}
+                  curve={curve}
+                  spoken={copy === 0 && slot === 0}
+                />
               ))}
             </div>
           ))}

@@ -38,6 +38,7 @@ export const tr: Dictionary = {
     searchPlaceholder: "Token, ticker veya CA ara",
     searchToggle: "Ara",
     ticker: "Canlı fiyat bandı",
+    tickerOff: "Token verileri çevrimdışı",
     alerts: "Uyarılar",
     connectWallet: "Cüzdan bağla",
     connect: "Cüzdan bağla",
@@ -114,6 +115,7 @@ export const tr: Dictionary = {
   },
   heating: {
     title: "Öne çıkanlar",
+    offline: "Token verileri çevrimdışı",
     subtitle: "Son 15 dakikadaki alım hızına göre sıralandı",
     viewAll: "Tümünü gör",
     previous: "Önceki",

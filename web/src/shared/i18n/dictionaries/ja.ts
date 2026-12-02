@@ -38,6 +38,7 @@ export const ja: Dictionary = {
     searchPlaceholder: "トークン名・ティッカー・CA で検索",
     searchToggle: "検索",
     ticker: "ライブティッカー",
+    tickerOff: "トークンデータはオフライン",
     alerts: "通知",
     connectWallet: "ウォレット接続",
     connect: "ウォレット接続",
@@ -114,6 +115,7 @@ export const ja: Dictionary = {
   },
   heating: {
     title: "注目のトークン",
+    offline: "トークンデータはオフライン",
     subtitle: "直近15分間の購入スピード順",
     viewAll: "すべて見る",
     previous: "前へ",

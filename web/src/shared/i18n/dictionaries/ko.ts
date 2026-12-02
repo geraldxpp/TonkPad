@@ -38,6 +38,7 @@ export const ko: Dictionary = {
     searchPlaceholder: "토큰, 티커 또는 CA 검색",
     searchToggle: "검색",
     ticker: "실시간 시세",
+    tickerOff: "토큰 데이터 오프라인",
     alerts: "알림",
     connectWallet: "지갑 연결",
     connect: "지갑 연결",
@@ -114,6 +115,7 @@ export const ko: Dictionary = {
   },
   heating: {
     title: "주목할 토큰",
+    offline: "토큰 데이터 오프라인",
     subtitle: "최근 15분 매수 속도 순",
     viewAll: "전체 보기",
     previous: "이전",

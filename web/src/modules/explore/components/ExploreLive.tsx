@@ -29,7 +29,7 @@ export function ExploreLive({ initial, initialListUrl }: ExploreLiveProps) {
   return (
     <>
       <Hero stats={overview.stats} />
-      {overview.heating.length > 0 ? <HeatingUp cards={overview.heating} /> : null}
+      <HeatingUp />
       <LiveTokenList
         initial={initial?.list ?? null}
         initialUrl={initial ? initialListUrl : null}

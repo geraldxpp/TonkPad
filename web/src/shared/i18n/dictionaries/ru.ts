@@ -39,6 +39,7 @@ export const ru: Dictionary = {
     searchPlaceholder: "Токен, тикер или CA",
     searchToggle: "Поиск",
     ticker: "Бегущая строка",
+    tickerOff: "Данные токенов отключены",
     alerts: "Алерты",
     connectWallet: "Подключить кошелёк",
     connect: "Подключить",
@@ -115,6 +116,7 @@ export const ru: Dictionary = {
   },
   heating: {
     title: "В центре внимания",
+    offline: "Данные токенов отключены",
     subtitle: "По скорости покупок за последние 15 минут",
     viewAll: "Все",
     previous: "Назад",

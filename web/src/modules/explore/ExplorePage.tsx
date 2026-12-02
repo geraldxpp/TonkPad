@@ -75,7 +75,7 @@ export async function ExplorePage({ searchParams }: ExplorePageProps) {
   return (
     <>
       <Hero stats={data.stats} />
-      <HeatingUp cards={data.heating} />
+      <HeatingUp />
       <Suspense fallback={fallback}>
         <RequestTokenList
           searchParams={searchParams}

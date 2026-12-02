@@ -39,6 +39,7 @@ export const zh: Dictionary = {
     searchPlaceholder: "搜索代币、代码或合约地址",
     searchToggle: "搜索",
     ticker: "实时行情",
+    tickerOff: "代币数据已离线",
     alerts: "提醒",
     connectWallet: "连接钱包",
     connect: "连接钱包",
@@ -115,6 +116,7 @@ export const zh: Dictionary = {
   },
   heating: {
     title: "聚光灯下",
+    offline: "代币数据已离线",
     subtitle: "按近 15 分钟买入速度排序",
     viewAll: "查看全部",
     previous: "上一个",

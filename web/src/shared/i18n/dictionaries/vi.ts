@@ -38,6 +38,7 @@ export const vi: Dictionary = {
     searchPlaceholder: "Tìm token, mã hoặc CA",
     searchToggle: "Tìm kiếm",
     ticker: "Bảng giá trực tiếp",
+    tickerOff: "Dữ liệu token ngoại tuyến",
     alerts: "Cảnh báo",
     connectWallet: "Kết nối ví",
     connect: "Kết nối ví",
@@ -114,6 +115,7 @@ export const vi: Dictionary = {
   },
   heating: {
     title: "Đang được chú ý",
+    offline: "Dữ liệu token ngoại tuyến",
     subtitle: "Xếp theo tốc độ mua trong 15\u00a0phút qua",
     viewAll: "Xem tất cả",
     previous: "Trước",

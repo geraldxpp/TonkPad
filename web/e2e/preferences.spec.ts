@@ -44,14 +44,12 @@ test.describe("theme", () => {
     expect(await pageTheme(page)).toEqual({ theme: "light", bg: LIGHT_BG });
   });
 
-  test("the token cards stay dark art tiles in the light theme", async ({ page }) => {
+  test("the spotlight's empty cards follow the light theme, and the table keeps its deeper green", async ({ page }) => {
     await saveLightTheme(page);
     await openExplore(page);
-    const card = page.getByTestId("heating-cards").getByRole("link", { name: /^Ghosty, market cap/ }).first();
-    // The art tile scopes the dark tokens, so the art reads the same in both themes.
-    await expect(card.locator('[data-theme="dark"]')).toHaveCSS("background-color", "rgb(21, 31, 37)");
-    // Only the art is dark: the card itself follows the light theme, with the deeper green the table uses.
-    await expect(card.getByText("Locked", { exact: true })).toHaveCSS("color", "rgb(8, 112, 58)");
+    // The spotlight is cut off from token data: its cards are empty, on the light theme's surface.
+    const card = page.getByTestId("heating-cards").getByTestId("empty-card").first();
+    await expect(card).toHaveCSS("background-color", "rgb(255, 255, 255)");
     const tableLocked = page.getByRole("table", { name: "Tokens" }).getByText("Locked", { exact: true }).first();
     await expect(tableLocked).toHaveCSS("color", "rgb(8, 112, 58)");
   });

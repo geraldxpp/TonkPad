@@ -40,6 +40,8 @@ export const en = {
     searchPlaceholder: "Search token, ticker or CA",
     searchToggle: "Search",
     ticker: "Live ticker",
+    /** The ticker tape's chip while it shows no token data. */
+    tickerOff: "Token data offline",
     alerts: "Alerts",
     connectWallet: "Connect wallet",
     /** The phone label: the full phrase when it fits a 360 px top bar, else the verb. */
@@ -121,6 +123,8 @@ export const en = {
   },
   heating: {
     title: "In the spotlight",
+    /** The spotlight's empty cards while it shows no token data. */
+    offline: "Token data offline",
     subtitle: "Ranked by buy velocity over the last 15 minutes",
     viewAll: "View all",
     previous: "Previous",

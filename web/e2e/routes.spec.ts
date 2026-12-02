@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openExplore, pauseCarousel } from "./helpers";
+import { openExplore } from "./helpers";
 
 test("rail: Docs opens the docs page", async ({ page }) => {
   await openExplore(page);
@@ -58,10 +58,9 @@ test("Explore is the active rail item on /", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Alerts", exact: true })).toBeVisible();
 });
 
-test("token cards and table names link to /token/<TICKER>", async ({ page }) => {
+test("table names link to /token/<TICKER>", async ({ page }) => {
   await openExplore(page);
-  await pauseCarousel(page);
-  await page.getByRole("link", { name: /^Orbit, market cap/ }).click();
+  await page.getByRole("table", { name: "Tokens" }).getByRole("link", { name: "Orbit" }).click();
   await expect(page).toHaveURL("/token/ORB");
   await expect(page.getByRole("heading", { level: 1, name: "Orbit" })).toBeVisible();
 

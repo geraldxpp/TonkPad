@@ -38,6 +38,7 @@ export const es: Dictionary = {
     searchPlaceholder: "Buscar token, ticker o CA",
     searchToggle: "Buscar",
     ticker: "Cotizaciones en vivo",
+    tickerOff: "Datos de tokens sin conexión",
     alerts: "Alertas",
     connectWallet: "Conectar billetera",
     connect: "Conectar",
@@ -114,6 +115,7 @@ export const es: Dictionary = {
   },
   heating: {
     title: "En el foco",
+    offline: "Datos de tokens sin conexión",
     subtitle: "Ordenados por velocidad de compra en los últimos 15 minutos",
     viewAll: "Ver todo",
     previous: "Anterior",

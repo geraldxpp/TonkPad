@@ -39,6 +39,7 @@ export const id: Dictionary = {
     searchPlaceholder: "Cari token, ticker, atau CA",
     searchToggle: "Cari",
     ticker: "Ticker live",
+    tickerOff: "Data token offline",
     alerts: "Notifikasi",
     connectWallet: "Hubungkan dompet",
     connect: "Hubungkan",
@@ -115,6 +116,7 @@ export const id: Dictionary = {
   },
   heating: {
     title: "Sorotan",
+    offline: "Data token offline",
     subtitle: "Diurutkan menurut kecepatan beli dalam 15 menit terakhir",
     viewAll: "Lihat semua",
     previous: "Sebelumnya",
